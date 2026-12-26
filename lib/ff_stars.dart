@@ -153,7 +153,7 @@ class _FFStarsState extends State<FFStars> {
     /// 3.计算具体选中的分值.
     var selectedStars = starIndex + locationX / widget.starWidth;
 
-    /// print("实际选择的分值为: " + selectedStars.toString());
+    /// debugPrint("实际选择的分值为: " + selectedStars.toString());
 
     /// 4.计算实际得分
     setupRealStars(selectedStars, true, true, needCallback);

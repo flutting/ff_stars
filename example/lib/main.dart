@@ -15,6 +15,8 @@ void main() {
 }
 
 class MyApp extends StatelessWidget {
+  const MyApp({Key? key}) : super(key: key);
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -35,8 +37,10 @@ class MyApp extends StatelessWidget {
 }
 
 class HomePage extends StatefulWidget {
+  const HomePage({Key? key}) : super(key: key);
+
   @override
-  _HomePageState createState() => _HomePageState();
+  State<HomePage> createState() => _HomePageState();
 }
 
 class _HomePageState extends State<HomePage> {
@@ -45,7 +49,7 @@ class _HomePageState extends State<HomePage> {
   @override
   void initState() {
     Future.delayed(Duration(milliseconds: 3000)).then((value) {
-      print('更新组件4评分: 6 -> 3');
+      debugPrint('更新组件4评分: 6 -> 3');
       setState(() {
         defaultStars = 3;
       });
@@ -85,7 +89,7 @@ class _HomePageState extends State<HomePage> {
         normalStar: Image.asset('assets/blueNormal.png'),
         selectedStar: Image.asset('assets/blueSelected.png'),
         starsChanged: (realStars, selectedStars) {
-          print('实际选择: $selectedStars, 最终得分: $realStars');
+          debugPrint('实际选择: $selectedStars, 最终得分: $realStars');
         },
         step: 1.0,
         defaultStars: 3,
@@ -97,7 +101,7 @@ class _HomePageState extends State<HomePage> {
         normalStar: Image.asset('assets/orangeNormal.png'),
         selectedStar: Image.asset('assets/orangeSelected.png'),
         starsChanged: (realStars, selectedStars) {
-          print('实际选择: $selectedStars, 最终得分: $realStars');
+          debugPrint('实际选择: $selectedStars, 最终得分: $realStars');
         },
         step: 0.5,
         defaultStars: 3.5,
@@ -109,7 +113,7 @@ class _HomePageState extends State<HomePage> {
         normalStar: Image.asset('assets/christmasNormal.png'),
         selectedStar: Image.asset('assets/christmasSelected.png'),
         starsChanged: (realStars, selectedStars) {
-          print('实际选择: $selectedStars, 最终得分: $realStars');
+          debugPrint('实际选择: $selectedStars, 最终得分: $realStars');
         },
         step: 0.01,
         defaultStars: 4.3,
@@ -126,7 +130,7 @@ class _HomePageState extends State<HomePage> {
         normalStar: Image.asset('assets/blueNormal.png'),
         selectedStar: Image.asset('assets/blueSelected.png'),
         starsChanged: (realStars, selectedStars) {
-          print('实际选择: $selectedStars, 最终得分: $realStars');
+          debugPrint('实际选择: $selectedStars, 最终得分: $realStars');
         },
         step: 1.0,
         defaultStars: defaultStars,
@@ -149,7 +153,7 @@ class _HomePageState extends State<HomePage> {
         normalStar: Image.asset('assets/christmasNormal.png'),
         selectedStar: Image.asset('assets/christmasSelected.png'),
         starsChanged: (realStars, selectedStars) {
-          print('实际选择: $selectedStars, 最终得分: $realStars');
+          debugPrint('实际选择: $selectedStars, 最终得分: $realStars');
         },
         defaultStars: 7,
         starCount: 8,
@@ -164,7 +168,7 @@ class _HomePageState extends State<HomePage> {
     ];
   }
 
-  double afw(x) {
+  double afw(double x) {
     var screenWidth = MediaQuery.of(context).size.width;
 
     /// 此处用意为: 只缩放移动端(一般手机尺寸不会大于500)
