@@ -1,7 +1,7 @@
 import 'dart:io';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:ff_stars/ff_stars.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   runApp(MyApp());

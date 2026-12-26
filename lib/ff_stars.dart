@@ -1,12 +1,11 @@
-library ff_stars;
-
 import 'dart:math';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 typedef FFStarsChanged = void Function(double realStars, double selectedStars);
 
 class FFStars extends StatefulWidget {
-  FFStars({
+  const FFStars({
+    super.key,
     required this.normalStar,
     required this.selectedStar,
     this.starCount = 5,
@@ -64,7 +63,7 @@ class FFStars extends StatefulWidget {
   final bool rounded;
 
   @override
-  _FFStarsState createState() => _FFStarsState();
+  State<FFStars> createState() => _FFStarsState();
 }
 
 class _FFStarsState extends State<FFStars> {
@@ -91,7 +90,7 @@ class _FFStarsState extends State<FFStars> {
     /// 限制当前星不低于最低星
     _currentStars = max(widget.defaultStars, widget.miniStars);
 
-    this.setupRealStars(_currentStars, false, false, false);
+    setupRealStars(_currentStars, false, false, false);
   }
 
   @override
@@ -109,19 +108,19 @@ class _FFStarsState extends State<FFStars> {
             if (widget.justShow) {
               return;
             }
-            this.calculateSelectedStars(event.localPosition.dx, false);
+            calculateSelectedStars(event.localPosition.dx, false);
           },
           onPointerMove: (event) {
             if (widget.justShow) {
               return;
             }
-            this.calculateSelectedStars(event.localPosition.dx, false);
+            calculateSelectedStars(event.localPosition.dx, false);
           },
           onPointerUp: (event) {
             if (widget.justShow) {
               return;
             }
-            this.calculateSelectedStars(event.localPosition.dx, true);
+            calculateSelectedStars(event.localPosition.dx, true);
           },
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -130,7 +129,7 @@ class _FFStarsState extends State<FFStars> {
         ),
         IgnorePointer(
           child: ClipRect(
-            clipper: FFStarsClipper(this.getRealWidth()),
+            clipper: FFStarsClipper(getRealWidth()),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: getStars(widget.starCount, true),
@@ -157,7 +156,7 @@ class _FFStarsState extends State<FFStars> {
     /// print("实际选择的分值为: " + selectedStars.toString());
 
     /// 4.计算实际得分
-    this.setupRealStars(selectedStars, true, true, needCallback);
+    setupRealStars(selectedStars, true, true, needCallback);
   }
 
   /// 设置最终的实际得分
@@ -210,17 +209,16 @@ class _FFStarsState extends State<FFStars> {
   List<Widget> getStars(int count, bool selected) {
     return List.generate(max(count * 2 - 1, 0), (index) {
       if (index % 2 == 0) {
-        return Container(
+        return SizedBox(
           width: widget.starWidth,
           height: widget.starHeight,
           child: selected ? widget.selectedStar : widget.normalStar,
         );
       }
 
-      return Container(
+      return SizedBox(
         width: widget.starMargin,
         height: widget.starHeight,
-        color: Colors.transparent,
       );
     });
   }
@@ -240,7 +238,7 @@ class FFStarsClipper extends CustomClipper<Rect> {
   @override
   bool shouldReclip(covariant CustomClipper<Rect> oldClipper) {
     if (oldClipper is FFStarsClipper) {
-      return oldClipper.width != this.width;
+      return oldClipper.width != width;
     }
     return false;
   }

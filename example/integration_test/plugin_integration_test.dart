@@ -7,10 +7,7 @@
 // https://docs.flutter.dev/cookbook/testing/integration/introduction
 
 
-import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-
-import 'package:ff_stars/ff_stars.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
