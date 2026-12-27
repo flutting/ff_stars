@@ -1,4 +1,5 @@
 import 'dart:math';
+
 import 'package:material_ui/material_ui.dart';
 
 typedef FFStarsChanged = void Function(double realStars, double selectedStars);
@@ -147,8 +148,9 @@ class _FFStarsState extends State<FFStars> {
 
     /// 2.获取点击位置在星星的具体x坐标
     var locationX = min(
-        width - starIndex * (widget.starWidth + widget.starMargin),
-        widget.starWidth);
+      width - starIndex * (widget.starWidth + widget.starMargin),
+      widget.starWidth,
+    );
 
     /// 3.计算具体选中的分值.
     var selectedStars = starIndex + locationX / widget.starWidth;
@@ -161,7 +163,11 @@ class _FFStarsState extends State<FFStars> {
 
   /// 设置最终的实际得分
   void setupRealStars(
-      double selectedStars, bool useStep, bool reload, bool needCallback) {
+    double selectedStars,
+    bool useStep,
+    bool reload,
+    bool needCallback,
+  ) {
     /// 1.最高分为星星个数, 最低分为自定义最低分(默认0);
     var realStars = min(widget.starCount, selectedStars);
     realStars = max(_miniStars, realStars);
@@ -200,7 +206,8 @@ class _FFStarsState extends State<FFStars> {
   /// 获取实际宽度
   double getRealWidth() {
     var i = _currentStars.floor();
-    var width = (widget.starWidth + widget.starMargin) * i +
+    var width =
+        (widget.starWidth + widget.starMargin) * i +
         (_currentStars - i) * widget.starWidth;
     return width;
   }
@@ -216,10 +223,7 @@ class _FFStarsState extends State<FFStars> {
         );
       }
 
-      return SizedBox(
-        width: widget.starMargin,
-        height: widget.starHeight,
-      );
+      return SizedBox(width: widget.starMargin, height: widget.starHeight);
     });
   }
 }

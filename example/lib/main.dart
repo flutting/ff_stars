@@ -9,7 +9,7 @@ void main() {
   /// 安卓状态栏优化
   if (Platform.isAndroid) {
     SystemUiOverlayStyle systemUiOverlayStyle =
-    SystemUiOverlayStyle(statusBarColor: Colors.transparent);
+        SystemUiOverlayStyle(statusBarColor: Colors.transparent);
     SystemChrome.setSystemUIOverlayStyle(systemUiOverlayStyle);
   }
 }
@@ -77,8 +77,13 @@ class _HomePageState extends State<HomePage> {
   List<Widget> demoList() {
     return [
       /// 标题
-      Text('前5个采用进一法, 碰到即选中, \n可拖动选中/取消选中!', style: TextStyle(fontSize: 20),),
-      SizedBox(height: afw(15),),
+      Text(
+        '前5个采用进一法, 碰到即选中, \n可拖动选中/取消选中!',
+        style: TextStyle(fontSize: 20),
+      ),
+      SizedBox(
+        height: afw(15),
+      ),
 
       /// 第一个
       Text('1. 共计5颗星, 只能选整星, 默认给3颗'),
@@ -164,7 +169,9 @@ class _HomePageState extends State<HomePage> {
         followChange: true,
       ),
 
-      SizedBox(height: afw(15),),
+      SizedBox(
+        height: afw(15),
+      ),
     ];
   }
 
